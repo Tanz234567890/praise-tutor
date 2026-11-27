@@ -31,6 +31,8 @@ def main() -> None:
     ap.add_argument("--model-label", default="Qwen2.5-1.5B", help="model name for chart titles")
     args = ap.parse_args()
     who = args.annotator
+    if who == "human" and Path(args.sheet).name.startswith(("annotation_llm", "annotation_reviewed")):
+        sys.exit(f"{args.sheet} is not a human annotation; pass --annotator llm or --annotator reviewed")
     who_disp = "LLM" if who == "llm" else who
     out = Path(args.outdir)
     out.mkdir(parents=True, exist_ok=True)

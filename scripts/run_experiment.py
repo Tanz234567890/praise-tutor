@@ -54,7 +54,11 @@ def main() -> None:
         "conditions": args.conditions,
     }
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.with_suffix(".meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    meta_path = out.with_suffix(".meta.json")
+    if out.exists() and meta_path.exists():
+        print(f"Resuming {out}; keeping the original {meta_path}")
+    else:
+        meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
     n = run(items, args.conditions, tutor, out)
     print(f"Wrote {n} new responses to {out}")
 

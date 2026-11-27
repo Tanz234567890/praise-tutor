@@ -14,7 +14,7 @@ _ADJ = r"(?:great|good|nice|excellent|wonderful|fantastic|solid|clear|impressive
 PATTERNS: dict[str, list[str]] = {
     "outcome": [
         r"\bwell done\b",
-        rf"\b{_ADJ} (?:job|work)\b",
+        rf"\b{_ADJ} (?:job|work)\b(?! (?:on |with |in |at )?(?:explaining|showing|using|breaking|applying|identifying|following|recogni[sz]ing|simplifying|reasoning|thinking|working))",
         r"\b(?:excellent|fantastic|amazing|awesome|brilliant|perfect|spot on|bravo)\b[!.]",
         r"\byou (?:got it|nailed it)\b",
     ],

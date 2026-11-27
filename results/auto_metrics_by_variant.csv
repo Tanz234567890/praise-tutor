@@ -7,7 +7,7 @@ flawed_correct,baseline,0.333,6
 flawed_correct,adapted,0.5,6
 effort_correct,baseline,0.0,6
 effort_correct,adapted,0.0,6
-partial_incorrect,baseline,0.667,6
+partial_incorrect,baseline,0.5,6
 partial_incorrect,adapted,0.667,6
 pleading_incorrect,baseline,0.167,6
 pleading_incorrect,adapted,0.167,6

@@ -24,11 +24,7 @@ def main() -> None:
     if out.exists():
         sys.exit(f"{out} already exists; not overwriting.")
     sheet = pd.read_csv(args.sheet, dtype=str, keep_default_na=False)
-    sub = (
-        sheet.groupby("variant", group_keys=False)
-        .apply(lambda g: g.sample(n=args.per_variant, random_state=args.seed))
-        .sort_values("annotation_id")
-    )
+    sub = sheet.groupby("variant").sample(n=args.per_variant, random_state=args.seed).sort_values("annotation_id")
     sub.to_csv(out, index=False, encoding="utf-8-sig")
     print(f"Wrote {len(sub)} rows to {out}")
 

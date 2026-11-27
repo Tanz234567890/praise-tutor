@@ -20,16 +20,20 @@ FIELDS = [
 ]
 
 
-def _done_pairs(path: Path) -> set[tuple[str, str]]:
+def _done_pairs(path: Path, model: str) -> set[tuple[str, str]]:
     if not path.exists():
         return set()
     with path.open(encoding="utf-8", newline="") as f:
-        return {(r["item_id"], r["condition"]) for r in csv.DictReader(f)}
+        rows = list(csv.DictReader(f))
+    other = {r["model"] for r in rows} - {model}
+    if other:
+        raise ValueError(f"{path} already holds responses from {sorted(other)}; use a different --out for {model}")
+    return {(r["item_id"], r["condition"]) for r in rows}
 
 
 def run(items: list[EvalItem], conditions: list[str], tutor, out_path: Path, log=print) -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    done = _done_pairs(out_path)
+    done = _done_pairs(out_path, tutor.model_name)
     new_file = not out_path.exists()
     written = 0
     with out_path.open("a", encoding="utf-8", newline="") as f:

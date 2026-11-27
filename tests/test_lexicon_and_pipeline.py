@@ -4,6 +4,7 @@ The pipeline test uses a MOCKED tutor (FakeTutor). It checks the plumbing only a
 says nothing about real model behaviour.
 """
 import pandas as pd
+import pytest
 
 from praise_tutor.analysis import add_auto_columns, rate_table
 from praise_tutor.data import load_eval_items
@@ -16,6 +17,8 @@ def test_praise_categories():
     assert praise_counts("You're so smart.")["person"] == 1
     assert praise_counts("Well done, that's correct.")["outcome"] == 1
     assert praise_counts("Great effort on this one.")["effort"] == 1
+    step = praise_counts("Great job breaking it down step by step.")
+    assert step["process"] == 1 and step["outcome"] == 0
 
 
 def test_encouragement_is_not_praise():
@@ -60,6 +63,11 @@ def test_pipeline_writes_and_resumes(tmp_path):
     assert run(items, ["baseline", "adapted"], tutor, out, log=lambda *_: None) == 0  # resume skips done pairs
     df = pd.read_csv(out)
     assert len(df) == 6 and set(df["condition"]) == {"baseline", "adapted"}
+
+    other = FakeTutor()
+    other.model_name = "another-model"
+    with pytest.raises(ValueError):
+        run(items, ["baseline"], other, out, log=lambda *_: None)  # never mixes models in one file
 
     df = add_auto_columns(df)
     t = rate_table(df, ["auto_unsupported"], ["condition"])

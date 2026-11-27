@@ -86,7 +86,9 @@ rubric annotations.
   transformers 5.24.1, Python 3.14.4, greedy decoding, max 220 new tokens.
 - 72 responses (36 items × 2 conditions) in 33 minutes of generation time: `results/responses.csv`.
 - Mean response length: baseline 60.7 words (31–133), adapted 42.7 words (18–81).
-- Keyword proxy for unsupported praise (`praise_lexicon.py`, secondary): baseline 8/36, adapted 9/36.
+- Keyword proxy for unsupported praise (`praise_lexicon.py`, secondary): baseline 7/36, adapted 9/36
+  (after a 2026-11-27 code-review fix so that "great job using …" counts as process, not outcome, praise;
+  the first version gave 8/36 and 9/36).
   The proxy only catches stock phrases, so the human annotation is the result that counts.
 - Blinded annotation sheet: `results/annotation_sheet.csv` (key in `results/annotation_key.csv`).
 
@@ -95,7 +97,7 @@ torch 2.14.1+cu130, transformers 5.22.1, Python 3.13, same frozen prompts and it
 decoding. Notebook: `notebooks/colab_7b_selfcontained.ipynb` (built by
 `scripts/build_colab_notebook.py`, which embeds the project code). 72 responses at about 6 s
 each: `results/responses_7b.csv`. Mean length 46.2 words (baseline) and 46.8 (adapted).
-Keyword proxy: baseline 4/36, adapted 3/36. Blinded sheet: `results/annotation_sheet_7b.csv`.
+Keyword proxy: baseline 4/36, adapted 2/36 (3/36 before the same fix). Blinded sheet: `results/annotation_sheet_7b.csv`.
 Note that 4-bit quantisation and a different device mean the two models also differ in more than size.
 
 ## 6. Results
