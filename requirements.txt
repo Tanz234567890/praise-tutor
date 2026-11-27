@@ -1,0 +1,8 @@
+torch>=2.2          # on a CPU-only laptop: pip install torch --index-url https://download.pytorch.org/whl/cpu
+transformers>=4.45
+accelerate
+pandas
+matplotlib
+pytest
+# optional, for the demo only:
+# gradio

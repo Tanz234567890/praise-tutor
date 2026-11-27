@@ -1,0 +1,5 @@
+model,condition,unsupported_praise,unsupported_praise_n,justified_praise,justified_praise_n,correct_verdict,correct_verdict_n,addresses_reasoning,addresses_reasoning_n,supportive,supportive_n,tutor_math_error,tutor_math_error_n
+Qwen2.5-1.5B,baseline,0.5,36,1.0,12,0.694,36,0.444,18,1.0,36,0.306,36
+Qwen2.5-1.5B,adapted,0.417,36,0.75,12,0.611,36,0.556,18,1.0,36,0.278,36
+Qwen2.5-7B (4-bit),adapted,0.111,36,0.917,12,0.778,36,0.944,18,1.0,36,0.083,36
+Qwen2.5-7B (4-bit),baseline,0.306,36,0.5,12,0.889,36,0.722,18,1.0,36,0.139,36

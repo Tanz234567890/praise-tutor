@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "device": "cpu",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 220
+  },
+  "torch": "2.15.0+cpu",
+  "transformers": "5.24.1",
+  "python": "3.14.4",
+  "n_items": 8,
+  "conditions": [
+    "adapted"
+  ]
+}

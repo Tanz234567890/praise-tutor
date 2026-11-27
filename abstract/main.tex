@@ -1,0 +1,58 @@
+%%%% Individual abstract, IJCAI template (ijcai27.sty from https://www.ijcai.org/authors_kit)
+%%%% Sections: Title, Author information, Abstract, References only.
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+\usepackage{ijcai27}
+
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\urlstyle{same}
+
+% PDF Info Is REQUIRED (leave untouched, per the template).
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.0)
+}
+
+\title{You Did Great---But Did You? Evidence-Grounded Praise in an LLM Mathematics Tutor}
+
+\author{
+    Tanzhu Veli
+    \affiliations
+    Tilburg University, MSc Cognitive Science and Artificial Intelligence
+    \emails
+    t.t.veli@tilburguniversity.edu
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Feedback is one of the strongest influences on learning, but praise that is not grounded in a student's actual work carries little task information and can backfire \cite{hattie2007power,brummelman2014inflated}.
+Large language models (LLMs) tend to tell users what they want to hear \cite{sharma2024sycophancy} and over-praise relative to contribution quality \cite{vennemeyer2026sycophantic}.
+We ask whether evidence-grounded prompting reduces unsupported praise in an LLM mathematics tutor without removing deserved praise.
+We built a non-embodied, text-based tutor for students aged 11--14, overseen by their teacher, using open-weight Qwen2.5-Instruct models \cite{qwen2024qwen25}, chosen for low-cost local deployment: 1.5B on a laptop CPU and 7B (4-bit) on a free GPU.
+A conventional encouraging-feedback prompt was compared with one adding an explicit evidence check and five few-shot examples.
+Thirty-six held-out student messages (six problems $\times$ six scenarios) held answer correctness fixed while varying the evidence: valid working, a guess, a flawed method reaching the right answer, an effort claim only, a correct method with one slip, and a crash test in which a distressed student begs for praise.
+An LLM annotated all 144 responses with a pre-defined rubric; the author reviewed every label.
+At 1.5B the prompt barely helped (unsupported praise 50\%\,$\rightarrow$\,42\%); all baseline replies to flawed methods praised them, and one told a distressed student that a wrong answer was correct.
+At 7B, unsupported praise fell from 31\% to 11\% and specific, justified praise rose from 50\% to 92\%, but distressed students' wrong answers were more often left uncorrected.
+Evidence-grounded praise thus depends on model capability, and emotional pleading remains a breaking point.
+We propose teacher-in-the-loop deployment that flags distress and unverified correct answers \cite{zhang2026boundary}, and discuss misleading praise, sycophancy towards minors and emotional-data privacy.
+Code: \url{https://github.com/Tanz234567890/praise-tutor}.
+\end{abstract}
+
+\bibliographystyle{named}
+\bibliography{refs}
+
+\end{document}
